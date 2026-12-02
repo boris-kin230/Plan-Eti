@@ -5,398 +5,279 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Heineken - Planning de nettoyage des postes</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --green: #008200;
-    --green-light: #00a82e;
-    --green-dark: #032b11;
-    --red: #e30613;
-    --gold: #f2bd43;
+    --green-dark: #003b18;
+    --green-main: #006b2d;
+    --green-light: #20a653;
+    --green-border: rgba(91, 190, 125, .38);
     --white: #ffffff;
+    --muted: #c4d9ca;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 28px 16px;
+    padding: 26px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 18px;
-    background: radial-gradient(circle at center, #103d23, #020d05);
     color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Inter, Arial, sans-serif;
+    background: radial-gradient(circle at center, #103c22, #06170c 78%);
 }
 
-/* COMMANDES */
-
 .actions {
-    width: min(600px, 100%);
+    width: 600px;
+    max-width: 100%;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
 }
 
-.actions button {
-    border: 1px solid #ffffff35;
-    border-radius: 10px;
-    padding: 12px 17px;
+.action-btn {
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 9px;
+    padding: 11px 16px;
     color: white;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
+    background: #173c27;
     transition: .2s ease;
 }
 
-.print-btn {
-    background: #ffffff12;
+.action-btn:hover { filter: brightness(1.2); }
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #07883b, #005b27);
+    border-color: #42bd70;
 }
 
-.download-btn {
-    background: linear-gradient(135deg, #00a52e, #006b20);
-    border-color: #49c76d !important;
-    box-shadow: 0 5px 16px #001d0c;
+#poster-wrapper {
+    width: 600px;
+    max-width: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
 }
-
-.actions button:hover {
-    filter: brightness(1.2);
-    transform: translateY(-2px);
-}
-
-.actions button:disabled {
-    opacity: .6;
-    cursor: wait;
-    transform: none;
-}
-
-/* CONTENEUR RESPONSIVE */
-
-.poster-wrapper {
-    width: min(600px, calc(100vw - 24px));
-    aspect-ratio: 1 / 1;
-    position: relative;
-}
-
-/* AFFICHE */
 
 #planning-square {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1 / 1;
+    width: 600px;
+    height: 600px;
+    min-width: 600px;
     position: relative;
-    overflow: hidden;
-    container-type: inline-size;
     isolation: isolate;
-    border: 2px solid #008b29;
-    border-radius: 12px;
-
+    overflow: hidden;
+    border: 2px solid #168a45;
+    border-radius: 13px;
     background:
-        radial-gradient(circle at 50% 50%, #ffffff09, transparent 55%),
-        linear-gradient(145deg, #004b18, #032b11 55%, #021a09);
-
-    box-shadow: 0 25px 60px #0009;
+        linear-gradient(145deg, #075126 0%, #03401e 48%, #022c16 100%);
+    box-shadow: 0 22px 55px rgba(0,0,0,.48);
 }
 
-/* TEXTURE DE FOND */
-
-#planning-square::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: .12;
-    background-image:
-        radial-gradient(#ffffff 0.6px, transparent 0.8px);
-    background-size: 5px 5px;
-}
-
-/* FILIGRANE */
-
+/* Étoile en filigrane : SVG explicite pour fiabiliser l'export */
 .watermark {
     position: absolute;
-    width: 70%;
-    height: 70%;
-    left: 15%;
-    top: 15%;
-    opacity: .045;
-    pointer-events: none;
+    inset: 0;
     z-index: 0;
-}
-
-/* GRILLE */
-
-.planning-grid {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: grid;
-    grid-template-rows: 9.33% repeat(6, minmax(0, 1fr));
-}
-
-/* EN-TÊTE */
-
-.header {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: stretch;
-    background: linear-gradient(90deg, #011c09, #063817, #011c09);
-    border-bottom: 2px solid #00a52e;
-}
-
-.header-cell {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    border-left: 1px solid #ffffff1b;
-    font-size: 2.15cqw;
+    pointer-events: none;
+    opacity: .085;
+}
+
+.watermark svg {
+    display: block;
+    width: 430px;
+    height: 430px;
+    flex: none;
+}
+
+.planning-grid {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 58px repeat(6, 1fr);
+}
+
+.header, .day-row {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr 1fr 1fr;
+}
+
+.header {
+    align-items: center;
+    background: linear-gradient(90deg, #012a13, #064322, #012a13);
+    border-bottom: 2px solid #20a653;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: .04em;
-    text-align: center;
-    white-space: nowrap;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.header-cell {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid rgba(125,210,153,.22);
+    color: #f5fff7;
 }
 
 .header-cell:first-child {
     justify-content: flex-start;
-    padding-left: 3%;
-    border-left: none;
-    color: #b7e9c2;
+    padding-left: 16px;
+    border-left: 0;
+    color: #a9e7bd;
 }
 
-.header-cell svg {
-    width: 4%;
-    min-width: 10px;
-    height: auto;
-    flex-shrink: 0;
+.header-star {
+    width: 19px;
+    height: 19px;
+    margin-right: 9px;
 }
-
-/* LIGNES */
 
 .day-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
     min-height: 0;
-    border-bottom: 1px solid #16a34a40;
-}
-
-.day-row:nth-child(odd) {
-    background: #ffffff09;
+    border-bottom: 1px solid rgba(153,220,174,.22);
 }
 
 .day-row:nth-child(even) {
-    background: #ffffff04;
+    background: rgba(255,255,255,.045);
 }
 
-/* CELLULE JOUR */
-
-.day-cell {
-    display: flex;
-    align-items: center;
-    padding-left: 5%;
-    background: #00000028;
-    border-right: 1px solid #16a34a35;
-    min-width: 0;
+.day-row:nth-child(odd) {
+    background: rgba(0,0,0,.075);
 }
 
-.day-label {
+.day-name {
     display: flex;
     align-items: center;
-    gap: 8%;
-    font-family: Arial, sans-serif;
-    font-size: 2.15cqw;
+    padding-left: 16px;
+    background: rgba(0,0,0,.19);
+    color: #fff;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 12px;
     font-weight: 900;
-    letter-spacing: .025em;
-    white-space: nowrap;
+    letter-spacing: .035em;
 }
 
-.day-marker {
-    width: 3px;
+.day-name::before {
+    content: "";
+    width: 4px;
     height: 25px;
-    border-radius: 5px;
-    background: var(--green-light);
-    flex-shrink: 0;
+    margin-right: 11px;
+    border-radius: 4px;
+    background: #20a653;
 }
-
-.day-marker.sunday {
-    background: var(--red);
-}
-
-/* CELLULE POSTE */
 
 .shift-cell {
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 3%;
-    min-width: 0;
-    border-left: 1px solid #16a34a28;
+    padding: 9px;
+    border-left: 1px solid rgba(153,220,174,.2);
 }
 
-.badge {
+.poste {
     width: 100%;
-    min-height: 38%;
-    padding: 5px 3px;
-    border-radius: 8px;
+    min-height: 43px;
+    padding: 8px 5px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    font-size: 2.3cqw;
+    border-radius: 8px;
+    border: 1px solid #36a968;
+    background: linear-gradient(145deg, #08763a, #005a2b);
+    color: #fff;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 12px;
     font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: .01em;
-    overflow-wrap: anywhere;
-    box-shadow:
-        0 3px 8px #0005,
-        inset 0 1px 0 #ffffff35;
+    letter-spacing: .015em;
+    box-shadow: 0 3px 8px rgba(0,0,0,.2);
 }
 
-.badge.green {
-    color: white;
-    background: linear-gradient(180deg, #079c35, #006a22);
-    border: 1px solid #43c96b;
-}
-
-.badge.white {
-    color: #10251a;
-    background: #ffffff;
-    border: 2px solid #5cc77c;
-}
-
-.badge.gold {
-    color: #17220d;
-    background: linear-gradient(180deg, #ffd36b, #e6a923);
-    border: 1px solid #ffe3a0;
-}
-
-/* DIMANCHE : DEUX POSTES */
-
-.sunday-cell {
+.poste-stack {
+    width: 100%;
+    display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 5px;
-    background: #550b102c;
+    gap: 7px;
 }
 
-.sunday-cell .badge {
-    min-height: 0;
-    height: 38%;
-    padding: 3px 5px;
-    justify-content: space-between;
-    font-size: 1.9cqw;
-    border-radius: 6px;
+.poste-stack .poste {
+    min-height: 34px;
+    padding: 5px 4px;
+    font-size: 11px;
 }
 
-.sunday-cell .badge span {
-    font-size: 1.35cqw;
-    padding: 3px 5px;
-    border-radius: 4px;
-    color: white;
-    white-space: nowrap;
-}
-
-.sunday-cell .badge:first-child span {
-    background: var(--green);
-}
-
-.sunday-cell .badge:last-child span {
-    background: var(--red);
+.poste small {
+    display: block;
+    margin-left: 5px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    color: #c7f1d4;
 }
 
 .empty {
-    color: #ffffff65;
-    font-size: 3cqw;
-    font-weight: 700;
+    color: rgba(213,244,222,.45);
+    font-size: 21px;
+    font-weight: 500;
 }
 
-/* NOTIFICATION */
-
-.toast {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    padding: 13px 18px;
-    border-radius: 10px;
-    background: #064d27;
-    border: 1px solid #39b86b;
-    color: white;
-    font-size: 13px;
-    font-weight: 800;
-    box-shadow: 0 8px 25px #0007;
-    opacity: 0;
-    transform: translateY(8px);
-    pointer-events: none;
-    transition: .25s ease;
+/* Adaptation écran */
+@media (max-width: 640px) {
+    body { padding: 14px 8px; }
+    .actions { width: 600px; }
 }
 
-.toast.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* PETITS ÉCRANS */
-
-@media (max-width: 480px) {
-    body {
-        padding: 18px 8px;
-    }
-
-    .actions {
-        justify-content: center;
-    }
-
-    .actions button {
-        padding: 10px 12px;
-        font-size: 11px;
-    }
-
-    .badge {
-        border-radius: 5px;
-    }
-
-    .sunday-cell .badge {
-        border-radius: 4px;
-    }
-}
-
-/* IMPRESSION */
-
+/* Impression */
 @media print {
     @page {
-        size: 150mm 150mm;
+        size: 158.75mm 158.75mm;
         margin: 0;
     }
 
-    body {
-        padding: 0 !important;
+    html, body {
+        width: 600px;
+        height: 600px;
         margin: 0 !important;
+        padding: 0 !important;
         background: white !important;
-        display: block;
+        display: block !important;
     }
 
-    .no-print {
-        display: none !important;
-    }
+    .no-print { display: none !important; }
 
-    .poster-wrapper {
-        width: 150mm !important;
-        height: 150mm !important;
+    #poster-wrapper {
+        width: 600px;
+        height: 600px;
+        overflow: visible;
     }
 
     #planning-square {
-        width: 600px !important;
-        height: 600px !important;
-        border-radius: 0;
-        box-shadow: none;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
 </style>
@@ -405,202 +286,144 @@ body {
 <body>
 
 <div class="actions no-print">
-    <button class="print-btn" onclick="window.print()">
-        Imprimer
-    </button>
-
-    <button class="download-btn" id="download-btn" onclick="downloadPNG()">
-        <span id="download-text">↓ Télécharger PNG HD</span>
+    <button class="action-btn" onclick="window.print()">Imprimer</button>
+    <button class="action-btn primary" id="download-btn" onclick="downloadPNG()">
+        <span id="download-text">Télécharger PNG</span>
     </button>
 </div>
 
-<div class="poster-wrapper">
-    <div id="planning-square">
+<div id="poster-wrapper">
+    <main id="planning-square">
 
-        <!-- ÉTOILE EN FILIGRANE -->
-        <svg class="watermark" viewBox="0 0 100 100">
-            <polygon
-                points="50,5 63,36 96,36 69,56 79,89 50,69 21,89 31,56 4,36 37,36"
-                fill="#ffffff"/>
-        </svg>
+        <div class="watermark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="430" height="430" viewBox="0 0 100 100">
+                <polygon
+                    points="50,3 62,36 97,36 69,57 81,91 50,71 19,91 31,57 3,36 38,36"
+                    fill="#ffffff"/>
+            </svg>
+        </div>
 
         <div class="planning-grid">
 
-            <!-- EN-TÊTE -->
             <div class="header">
-
                 <div class="header-cell">
-                    <svg viewBox="0 0 100 100">
-                        <polygon
-                            points="50,6 62,36 95,36 68,55 78,88 50,68 22,88 32,55 5,36 38,36"
-                            fill="#e30613" stroke="#ffffff" stroke-width="4"/>
+                    <svg class="header-star" viewBox="0 0 100 100"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,5 62,36 96,36 69,56 79,90 50,70 21,90 31,56 4,36 38,36"
+                                 fill="#e30613" stroke="#fff" stroke-width="4"/>
                     </svg>
                     JOUR
                 </div>
-
-                <div class="header-cell">● MATIN</div>
-                <div class="header-cell">● APRÈS-MIDI</div>
-                <div class="header-cell">● NUIT</div>
-
+                <div class="header-cell">MATIN</div>
+                <div class="header-cell">APRÈS-MIDI</div>
+                <div class="header-cell">NUIT</div>
             </div>
 
-            <!-- DIMANCHE -->
             <div class="day-row">
-
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker sunday"></span>
-                        DIMANCHE
-                    </div>
-                </div>
-
+                <div class="day-name">DIMANCHE</div>
+                <div class="shift-cell"><span class="empty">—</span></div>
+                <div class="shift-cell"><span class="empty">—</span></div>
                 <div class="shift-cell">
-                    <span class="empty">—</span>
-                </div>
-
-                <div class="shift-cell">
-                    <span class="empty">—</span>
-                </div>
-
-                <div class="shift-cell sunday-cell">
-                    <div class="badge white">
-                        POSTE 1C
-                        <span>ÉTIQUETEUR</span>
-                    </div>
-                    <div class="badge white">
-                        POSTE 5C
-                        <span>TECH PROD</span>
+                    <div class="poste-stack">
+                        <div class="poste">Poste 1C <small>Étiqueteur</small></div>
+                        <div class="poste">Poste 5C <small>Tech prod</small></div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- LUNDI -->
             <div class="day-row">
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker"></span>
-                        LUNDI
-                    </div>
-                </div>
-                <div class="shift-cell"><div class="badge green">POSTE 1A</div></div>
-                <div class="shift-cell"><div class="badge green">POSTE 1B</div></div>
-                <div class="shift-cell"><div class="badge white">POSTE 2A</div></div>
+                <div class="day-name">LUNDI</div>
+                <div class="shift-cell"><div class="poste">Poste 1A</div></div>
+                <div class="shift-cell"><div class="poste">Poste 1B</div></div>
+                <div class="shift-cell"><div class="poste">Poste 2A</div></div>
             </div>
 
-            <!-- MARDI -->
             <div class="day-row">
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker"></span>
-                        MARDI
-                    </div>
-                </div>
-                <div class="shift-cell"><div class="badge green">POSTE 2B</div></div>
-                <div class="shift-cell"><div class="badge green">POSTE 3A</div></div>
-                <div class="shift-cell"><div class="badge white">POSTE 3B</div></div>
+                <div class="day-name">MARDI</div>
+                <div class="shift-cell"><div class="poste">Poste 2B</div></div>
+                <div class="shift-cell"><div class="poste">Poste 3A</div></div>
+                <div class="shift-cell"><div class="poste">Poste 3B</div></div>
             </div>
 
-            <!-- MERCREDI -->
             <div class="day-row">
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker"></span>
-                        MERCREDI
-                    </div>
-                </div>
-                <div class="shift-cell"><div class="badge gold">POSTE 4A / 4C</div></div>
-                <div class="shift-cell"><div class="badge green">POSTE 4B</div></div>
-                <div class="shift-cell"><div class="badge white">POSTE 5A</div></div>
+                <div class="day-name">MERCREDI</div>
+                <div class="shift-cell"><div class="poste">Poste 4A &amp; 4C</div></div>
+                <div class="shift-cell"><div class="poste">Poste 4B</div></div>
+                <div class="shift-cell"><div class="poste">Poste 5A</div></div>
             </div>
 
-            <!-- JEUDI -->
             <div class="day-row">
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker"></span>
-                        JEUDI
-                    </div>
-                </div>
-                <div class="shift-cell"><div class="badge green">POSTE 5B</div></div>
-                <div class="shift-cell"><div class="badge green">POSTE 6C</div></div>
-                <div class="shift-cell"><div class="badge white">POSTE 6A</div></div>
+                <div class="day-name">JEUDI</div>
+                <div class="shift-cell"><div class="poste">Poste 5B</div></div>
+                <div class="shift-cell"><div class="poste">Poste 6C</div></div>
+                <div class="shift-cell"><div class="poste">Poste 6A</div></div>
             </div>
 
-            <!-- VENDREDI -->
             <div class="day-row">
-                <div class="day-cell">
-                    <div class="day-label">
-                        <span class="day-marker"></span>
-                        VENDREDI
-                    </div>
-                </div>
-                <div class="shift-cell"><div class="badge green">POSTE 6B</div></div>
-                <div class="shift-cell"><div class="badge gold">POSTE 2C / 3C</div></div>
+                <div class="day-name">VENDREDI</div>
+                <div class="shift-cell"><div class="poste">Poste 6B</div></div>
+                <div class="shift-cell"><div class="poste">Poste 2C / 3C</div></div>
                 <div class="shift-cell"><span class="empty">—</span></div>
             </div>
 
         </div>
-    </div>
-</div>
-
-<div class="toast no-print" id="toast">
-    ✓ Image PNG téléchargée en haute résolution
+    </main>
 </div>
 
 <script>
 async function downloadPNG() {
     const poster = document.getElementById("planning-square");
     const button = document.getElementById("download-btn");
-    const buttonText = document.getElementById("download-text");
-    const toast = document.getElementById("toast");
-
-    const originalText = buttonText.textContent;
-
-    button.disabled = true;
-    buttonText.textContent = "Génération...";
+    const label = document.getElementById("download-text");
+    const originalLabel = label.textContent;
 
     try {
-        if (typeof html2canvas === "undefined") {
-            throw new Error("La bibliothèque d'export n'est pas chargée.");
+        button.disabled = true;
+        label.textContent = "Export en cours…";
+
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
         }
 
-        // Attendre que le navigateur termine le rendu
-        await document.fonts.ready;
-
+        // Laisse le navigateur terminer le rendu avant la capture.
         await new Promise(resolve =>
             requestAnimationFrame(() =>
                 requestAnimationFrame(resolve)
             )
         );
 
-        // Capture du carré à sa dimension native,
-        // sans dépendre de sa taille à l'écran.
         const canvas = await html2canvas(poster, {
             scale: 3,
             width: 600,
             height: 600,
-            windowWidth: 600,
-            windowHeight: 600,
-            backgroundColor: "#032b11",
+            backgroundColor: "#03401e",
             useCORS: true,
             allowTaint: false,
             logging: false,
-            imageTimeout: 0,
-            scrollX: 0,
-            scrollY: 0,
-            onclone: clonedDocument => {
+            foreignObjectRendering: false,
+            onclone: function(clonedDocument) {
                 const clonedPoster =
                     clonedDocument.getElementById("planning-square");
 
+                const star =
+                    clonedPoster.querySelector(".watermark");
+
+                // Dimensions fixes pour éviter tout décalage à l'export.
                 clonedPoster.style.width = "600px";
                 clonedPoster.style.height = "600px";
                 clonedPoster.style.minWidth = "600px";
-                clonedPoster.style.minHeight = "600px";
                 clonedPoster.style.maxWidth = "600px";
-                clonedPoster.style.maxHeight = "600px";
-                clonedPoster.style.borderRadius = "0";
-                clonedPoster.style.boxShadow = "none";
+                clonedPoster.style.transform = "none";
+
+                // L'étoile reste présente derrière le planning.
+                star.style.display = "flex";
+                star.style.visibility = "visible";
+                star.style.opacity = "0.085";
+                star.style.zIndex = "0";
+
+                clonedPoster.querySelector(".planning-grid")
+                    .style.zIndex = "1";
             }
         });
 
@@ -609,31 +432,34 @@ async function downloadPNG() {
         );
 
         if (!blob) {
-            throw new Error("Impossible de générer l'image PNG.");
+            throw new Error("Impossible de générer le fichier PNG.");
         }
 
-        const imageURL = URL.createObjectURL(blob);
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
 
-        link.href = imageURL;
         link.download = "Planning_Nettoyage_Postes_Heineken.png";
+        link.href = url;
 
         document.body.appendChild(link);
         link.click();
         link.remove();
 
-        setTimeout(() => URL.revokeObjectURL(imageURL), 2000);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
 
-        toast.classList.add("visible");
-        setTimeout(() => toast.classList.remove("visible"), 3000);
+        label.textContent = "Image téléchargée !";
+        setTimeout(() => {
+            label.textContent = originalLabel;
+        }, 2500);
 
     } catch (error) {
-        console.error(error);
-        alert("Erreur lors de l'export PNG : " + error.message);
-
+        console.error("Erreur d'export PNG :", error);
+        label.textContent = "Erreur d'export";
+        setTimeout(() => {
+            label.textContent = originalLabel;
+        }, 3000);
     } finally {
         button.disabled = false;
-        buttonText.textContent = originalText;
     }
 }
 </script>
